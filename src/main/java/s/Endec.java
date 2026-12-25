@@ -8,9 +8,11 @@ import java.security.KeyPairGenerator;
 import java.security.PrivateKey;
 import java.security.PublicKey;
 import java.security.spec.KeySpec;
+import java.security.spec.MGF1ParameterSpec;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.spec.X509EncodedKeySpec;
 import java.time.OffsetDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.Base64;
@@ -19,7 +21,6 @@ import java.util.UUID;
 import javax.crypto.Cipher;
 import javax.crypto.spec.OAEPParameterSpec;
 import javax.crypto.spec.PSource;
-import java.security.spec.MGF1ParameterSpec;
 
 public class Endec {
 
@@ -134,7 +135,7 @@ public class Endec {
 	}
 
 	static OffsetDateTime now() {
-		return OffsetDateTime.now().truncatedTo(ChronoUnit.SECONDS);
+		return OffsetDateTime.now(ZoneId.of("Asia/Seoul")).truncatedTo(ChronoUnit.SECONDS);
 	}
 
 	static long elapsedSeconds(OffsetDateTime odt) {
